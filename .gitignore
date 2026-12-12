@@ -1,0 +1,17 @@
+# Python
+.venv/
+**pycache**/
+*.py[cod]
+db.sqlite3
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Temporary review file
+milemark-files-for-review.txt

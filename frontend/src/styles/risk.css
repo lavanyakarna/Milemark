@@ -1,0 +1,23 @@
+.mm-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-strong);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mm-risk-glyph {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mm-risk-glyph svg {
+  display: block;
+}
+
+.mm-risk--compact {
+  gap: 5px;
+  font-size: 13px;
+}

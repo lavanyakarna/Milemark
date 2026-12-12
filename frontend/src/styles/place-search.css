@@ -1,0 +1,58 @@
+.mm-autocomplete {
+  position: relative;
+}
+
+.mm-autocomplete__list {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  max-height: min(250px, 45vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: #102538;
+  border: 1px solid #466174;
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgb(0 0 0 / 35%);
+}
+
+.mm-autocomplete__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 10px;
+  color: #f4f8fa;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.mm-autocomplete__option:hover,
+.mm-autocomplete__option.is-highlighted {
+  color: #fff;
+  background: #29485e;
+}
+
+.mm-autocomplete__pin {
+  flex-shrink: 0;
+  color: #f5b942;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mm-autocomplete__status {
+  margin: 7px 0 0;
+  color: #b9cbd5;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .mm-autocomplete__option {
+    min-height: 44px;
+    align-items: center;
+  }
+}

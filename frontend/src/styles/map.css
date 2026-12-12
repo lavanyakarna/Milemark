@@ -1,0 +1,199 @@
+/* Map surface, markers, Leaflet overrides, slider, toggle, segmented control */
+
+.mm-map-wrap {
+  position: absolute;
+  inset: 0;
+  background: #dfe8e4;
+}
+
+.mm-map-wrap.is-night {
+  background: #0e1a26;
+}
+
+.mm-trip-map {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: var(--font-body);
+}
+
+/* Night look: darken only the base tiles. Overlay, routes and markers are untouched. */
+.mm-map-wrap.is-night .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.95) saturate(0.7);
+}
+
+/* Checkpoint markers */
+
+.mm-marker {
+  background: none;
+  border: 0;
+}
+
+.mm-marker__inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.mm-marker svg {
+  display: block;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 65%));
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.mm-marker:hover svg,
+.mm-marker:focus svg {
+  transform: scale(1.2);
+}
+
+.mm-marker.is-selected svg {
+  transform: scale(1.5);
+}
+
+.mm-marker.is-selected .mm-marker__inner::before {
+  position: absolute;
+  inset: 1px;
+  border: 3px solid var(--lamp-400);
+  border-radius: 50%;
+  content: "";
+  animation: mm-ring 1.6s ease-out infinite;
+}
+
+@keyframes mm-ring {
+  from {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+}
+
+.leaflet-control-attribution {
+  max-width: 70vw;
+  color: var(--text-body) !important;
+  background: rgb(7 15 26 / 82%) !important;
+  font-size: 11px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--lamp-300) !important;
+}
+
+/* Slider */
+
+.mm-range {
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mm-range:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid var(--lamp-400);
+  outline-offset: 4px;
+}
+
+.mm-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mm-range::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--lamp-400) 0 var(--mm-fill, 0%),
+    var(--night-600) var(--mm-fill, 0%)
+  );
+  border-radius: 3px;
+}
+
+.mm-range::-webkit-slider-thumb {
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  background: var(--lamp-300);
+  border: 3px solid var(--night-950);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--lamp-400), 0 0 16px rgb(255 198 92 / 55%);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mm-range::-moz-range-track {
+  height: 6px;
+  background: var(--night-600);
+  border-radius: 3px;
+}
+
+.mm-range::-moz-range-progress {
+  height: 6px;
+  background: var(--lamp-400);
+  border-radius: 3px;
+}
+
+.mm-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--lamp-300);
+  border: 3px solid var(--night-950);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--lamp-400), 0 0 16px rgb(255 198 92 / 55%);
+}
+
+/* Checkbox toggle */
+
+.mm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mm-toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--lamp-400);
+}
+
+/* Segmented control (Night / Day) */
+
+.mm-segment {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--night-950);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.mm-segment button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--text-body);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.mm-segment button[aria-pressed="true"] {
+  color: var(--night-950);
+  background: var(--lamp-400);
+}

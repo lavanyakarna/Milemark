@@ -1,0 +1,456 @@
+/* Verdict banner */
+
+.mm-verdict {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--night-800);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  animation: mm-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.mm-verdict--good {
+  background: linear-gradient(100deg, rgb(255 198 92 / 15%), var(--night-800) 55%);
+  border-color: rgb(255 198 92 / 55%);
+  box-shadow: var(--shadow-lamp), var(--shadow-card);
+}
+
+.mm-verdict--caution {
+  background: linear-gradient(100deg, rgb(255 90 82 / 13%), var(--night-800) 55%);
+  border-color: rgb(255 159 64 / 60%);
+}
+
+.mm-verdict-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: var(--text-strong);
+  background: var(--night-950);
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mm-verdict--good .mm-verdict-icon {
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-color: var(--lamp-400);
+}
+
+.mm-verdict--caution .mm-verdict-icon {
+  color: var(--risk-high);
+  border-color: var(--risk-high);
+}
+
+.mm-verdict-title {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.mm-verdict-reason {
+  margin-top: 6px;
+  color: var(--text-body);
+  font-size: 16px;
+}
+
+.mm-verdict-notice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  color: var(--lamp-300);
+  background: rgb(255 198 92 / 10%);
+  border: 1px solid rgb(255 198 92 / 30%);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.mm-verdict-link {
+  color: var(--lamp-300);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Results section */
+
+.mm-results {
+  display: grid;
+  gap: 16px;
+}
+
+.mm-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mm-section-head h2 {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.mm-count {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mm-card {
+  padding: 18px 20px;
+  background: var(--night-800);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.mm-card-title {
+  margin-bottom: 12px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mm-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mm-steps,
+.mm-actions {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mm-step-num {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.mm-steps strong,
+.mm-actions strong {
+  color: var(--text-strong);
+}
+
+.mm-steps p,
+.mm-actions p {
+  margin-top: 3px;
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.mm-step-lines {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--text-strong);
+  font-size: 15px;
+}
+
+.mm-actions li {
+  padding-left: 14px;
+  border-left: 3px solid var(--lamp-400);
+}
+
+.mm-actions .mm-action-example {
+  color: var(--lamp-300);
+}
+
+/* Route cards */
+
+.mm-route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.mm-route-card {
+  min-width: 0;
+  padding: 18px;
+  background: var(--night-800);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--route-color, var(--lamp-400));
+  border-radius: var(--radius-md);
+  animation: mm-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.mm-route-card.is-recommended {
+  background: linear-gradient(180deg, rgb(255 198 92 / 10%), var(--night-800) 40%);
+  border-color: rgb(255 198 92 / 45%);
+  border-top-color: var(--route-color, var(--lamp-400));
+  box-shadow: var(--shadow-lamp);
+}
+
+.mm-route-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mm-route-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mm-route-source {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.mm-status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mm-status--best {
+  color: var(--night-950);
+  background: var(--lamp-400);
+}
+
+.mm-status--ok {
+  color: var(--text-strong);
+  border: 1px solid var(--line-strong);
+}
+
+.mm-status--out {
+  color: #ffd5b0;
+  border: 1px dashed var(--risk-high);
+}
+
+.mm-issues {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 10px 12px 10px 28px;
+  color: #ffd5b0;
+  background: rgb(255 159 64 / 10%);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.mm-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  margin: 16px 0 0;
+}
+
+.mm-stats dt,
+.mm-miles dt {
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mm-miles dt {
+  margin-bottom: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mm-stats dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mm-stat-risk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.mm-bar {
+  display: flex;
+  height: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+  background: var(--night-600);
+  border-radius: 999px;
+  animation: mm-bar-reveal 900ms var(--ease-out) both;
+}
+
+.mm-bar-seg {
+  display: block;
+  height: 100%;
+}
+
+.mm-bar-caption {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.mm-miles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin: 12px 0 0;
+}
+
+.mm-miles div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mm-miles dd {
+  margin: 0 0 0 23px;
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.mm-details {
+  margin-top: 16px;
+  color: var(--text-body);
+}
+
+.mm-details summary,
+.mm-rules summary {
+  min-height: 32px;
+  color: var(--lamp-300);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mm-checkpoints {
+  display: grid;
+  max-height: 320px;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.mm-checkpoints li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: var(--night-900);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mm-cp-note {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Rules table */
+
+.mm-rules p {
+  margin: 10px 0 12px;
+  font-size: 14px;
+}
+
+.mm-table-wrap {
+  overflow-x: auto;
+}
+
+.mm-rules table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mm-rules th,
+.mm-rules td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.mm-rules thead th {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes mm-bar-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .mm-insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .mm-verdict {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mm-verdict-link {
+    grid-column: 1 / -1;
+  }
+
+  .mm-checkpoints li {
+    grid-template-columns: 1fr;
+  }
+}

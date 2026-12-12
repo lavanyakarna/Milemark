@@ -1,0 +1,199 @@
+/* Content inside the slide-up panel */
+
+.mm-details-root {
+  display: grid;
+  gap: 14px;
+}
+
+.mm-sheet .mm-tabs {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  gap: 6px;
+  padding: 2px 0 10px;
+  background: var(--night-900);
+}
+
+.mm-tab {
+  display: inline-flex;
+  min-height: 46px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: var(--text-body);
+  background: var(--night-800);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mm-tab[aria-selected="true"] {
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-color: var(--lamp-400);
+}
+
+.mm-tabpanel {
+  display: grid;
+  gap: 14px;
+}
+
+.mm-lite {
+  padding: 14px 16px;
+  background: var(--night-800);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.mm-lite--good {
+  background: linear-gradient(100deg, rgb(255 198 92 / 15%), var(--night-800) 60%);
+  border-color: rgb(255 198 92 / 55%);
+}
+
+.mm-lite--caution {
+  background: linear-gradient(100deg, rgb(255 90 82 / 13%), var(--night-800) 60%);
+  border-color: rgb(255 159 64 / 60%);
+}
+
+.mm-lite__title {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.mm-lite__reason {
+  margin-top: 6px;
+  color: var(--text-body);
+  font-size: 16px;
+}
+
+.mm-sheet .mm-route-grid {
+  grid-template-columns: 1fr;
+}
+
+.mm-route-actions {
+  margin-top: 14px;
+}
+
+.mm-route-actions .mm-btn {
+  width: 100%;
+}
+
+/* Checkpoint rows are buttons that jump to the point on the map */
+
+.mm-sheet .mm-checkpoints li {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
+.mm-cp-row {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  grid-template-columns: 96px 1fr auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px;
+  color: var(--text-body);
+  text-align: left;
+  background: var(--night-900);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mm-cp-row:hover {
+  border-color: var(--lamp-400);
+}
+
+.mm-cp-row__go {
+  color: var(--lamp-300);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Notices and key */
+
+.mm-notices {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm-notice {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--night-800);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.mm-notice--warn {
+  background: rgb(255 159 64 / 10%);
+  border-left-color: var(--risk-high);
+}
+
+.mm-notice strong {
+  color: var(--text-strong);
+}
+
+.mm-notice p {
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.mm-notice .mm-btn {
+  justify-self: start;
+}
+
+.mm-key-label {
+  margin: 12px 0 6px;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mm-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.mm-key-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.mm-key-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mm-sources {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  color: var(--text-body);
+  font-size: 15px;
+}

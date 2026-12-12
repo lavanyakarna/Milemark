@@ -1,0 +1,183 @@
+/* Planner screen: form on the left, live preview map on the right */
+
+.mm-plan {
+  padding: clamp(12px, 2.5vw, 28px) clamp(12px, 4vw, 40px) 40px;
+}
+
+.mm-plan:focus {
+  outline: none;
+}
+
+.mm-plan-grid {
+  display: grid;
+  width: min(1320px, 100%);
+  grid-template-columns: minmax(340px, 480px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.mm-plan-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+  background: linear-gradient(180deg, var(--night-800), var(--night-900));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  animation: mm-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.mm-plan-card::before {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 170px;
+  background: radial-gradient(
+    ellipse 55% 100% at 90% 0,
+    rgb(255 198 92 / 22%),
+    transparent 70%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  animation: mm-glow-pulse 5s ease-in-out infinite;
+}
+
+.mm-plan-card > * {
+  position: relative;
+}
+
+.mm-plan-lamp {
+  position: absolute !important;
+  top: 10px;
+  right: 18px;
+}
+
+.mm-plan-title {
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mm-plan-text {
+  max-width: 560px;
+  margin: 10px 0 16px;
+  color: var(--text-body);
+  font-size: 15px;
+}
+
+.mm-plan-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.mm-swap {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--lamp-300);
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mm-swap:hover {
+  border-color: var(--lamp-400);
+}
+
+/* Quick-choice chips */
+
+.mm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mm-chip {
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--text-strong);
+  background: var(--night-700);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mm-chip:hover {
+  background: var(--night-600);
+}
+
+.mm-chip[aria-pressed="true"] {
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-color: var(--lamp-400);
+}
+
+/* Weather-check spacing as a single choice */
+
+.mm-seg {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mm-seg legend {
+  padding: 0;
+}
+
+.mm-seg__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mm-seg__opt {
+  position: relative;
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  color: var(--text-strong);
+  background: var(--night-950);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mm-seg__opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.mm-seg__opt.is-on {
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-color: var(--lamp-400);
+}
+
+.mm-seg__opt:has(input:focus-visible) {
+  outline: 3px solid var(--lamp-300);
+  outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .mm-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,180 @@
+/* milemark design tokens: night road palette, type, motion, utilities.
+   New components use the "mm-" prefix so they never clash with older styles. */
+
+:root {
+  /* Night road surfaces */
+  --night-950: #070f1a;
+  --night-900: #0b1726;
+  --night-800: #102238;
+  --night-700: #17304a;
+  --night-600: #234563;
+  --asphalt: #111c28;
+
+  /* Streetlamp / road-paint amber */
+  --lamp-300: #ffd98a;
+  --lamp-400: #ffc65c;
+  --lamp-500: #f5a623;
+  --lamp-600: #d98a0f;
+
+  /* Text on dark surfaces */
+  --paint-white: #eef3f6;
+  --text-strong: #f4f8fb;
+  --text-body: #c6d4de;
+  --text-muted: #9fb2c0;
+
+  --line: rgb(160 190 215 / 18%);
+  --line-strong: rgb(160 190 215 / 32%);
+
+  /* Risk colors (always paired with a shape, a letter and a text label) */
+  --risk-low: #3ddc84;
+  --risk-moderate: #ffd23f;
+  --risk-high: #ff9f40;
+  --risk-severe: #ff5a52;
+  --risk-notravel: #c77dff;
+  --risk-unknown: #9fb2c0;
+
+  /* Type */
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-lamp: 0 0 44px rgb(255 198 92 / 22%);
+  --shadow-card: 0 16px 40px rgb(0 0 0 / 32%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 640ms;
+}
+
+/* Smooth anchor scrolling, only when the user has not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  scroll-padding-top: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Clear, high-contrast keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--lamp-400);
+  outline-offset: 3px;
+}
+
+/* Utilities */
+
+.mm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mm-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 16px;
+  color: var(--night-950);
+  background: var(--lamp-400);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.mm-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Lane-marking divider: dashed amber road paint */
+.mm-lane {
+  height: 4px;
+  margin: 0;
+  border: 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--lamp-400) 0 22px,
+    transparent 22px 40px
+  );
+  opacity: 0.55;
+}
+
+/* Gentle entrance. Stagger with style="--mm-delay: 120ms" */
+.mm-reveal {
+  animation: mm-rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: var(--mm-delay, 0ms);
+}
+
+@keyframes mm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mm-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mm-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Scrolling road dashes, used for loading states */
+@keyframes mm-road-scroll {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
