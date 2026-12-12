@@ -20,7 +20,7 @@
   bottom: 0;
   left: 0;
   z-index: 1;
-  height: clamp(260px, 38vw, 560px);
+  height: clamp(250px, max(21vw, 34vh), 500px);
   pointer-events: none;
 }
 
@@ -88,7 +88,7 @@
   animation: mm-flash 11s linear infinite;
 }
 
-/* Header, copy */
+/* Header and copy */
 
 .mm-intro-topbar {
   position: relative;
@@ -97,7 +97,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px clamp(20px, 6vw, 90px);
+  padding: clamp(14px, 2vh, 22px) clamp(20px, 6vw, 90px);
 }
 
 .mm-intro-skip {
@@ -121,7 +121,10 @@
   display: flex;
   flex: 1;
   align-items: center;
-  padding: 10px clamp(20px, 6vw, 90px) clamp(180px, 30vh, 380px);
+  padding:
+    8px
+    clamp(20px, 6vw, 90px)
+    clamp(165px, 26vh, 260px);
 }
 
 .mm-intro-copy {
@@ -130,7 +133,7 @@
 }
 
 .mm-intro-eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--lamp-400);
   font-size: 13px;
   font-weight: 700;
@@ -140,7 +143,7 @@
 
 .mm-intro-title {
   font-family: var(--font-display);
-  font-size: clamp(54px, 8vw, 112px);
+  font-size: clamp(44px, min(6vw, 9vh), 82px);
   font-weight: 800;
   letter-spacing: 0.005em;
   line-height: 0.94;
@@ -153,10 +156,10 @@
 
 .mm-intro-text {
   max-width: 480px;
-  margin: 22px 0 28px;
+  margin: 16px 0 20px;
   color: var(--text-body);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.5;
 }
 
 .mm-intro-cta {
@@ -167,11 +170,11 @@
 .mm-intro-features {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  margin: 28px 0 0;
+  gap: 8px 18px;
+  margin: 20px 0 0;
   padding: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   list-style: none;
@@ -191,10 +194,39 @@
 .mm-intro-footer {
   position: relative;
   z-index: 3;
-  padding: 0 clamp(20px, 6vw, 90px) 20px;
+  padding: 0 clamp(20px, 6vw, 90px) 16px;
   color: var(--text-muted);
   font-size: 13px;
   text-shadow: 0 1px 8px rgb(0 0 0 / 80%);
+}
+
+@media (max-width: 600px) {
+  .mm-intro-topbar {
+    padding: 14px 20px;
+  }
+
+  .mm-intro-content {
+    align-items: flex-start;
+    padding: 20px 20px 190px;
+  }
+
+  .mm-intro-title {
+    font-size: clamp(42px, 10vw, 60px);
+  }
+
+  .mm-intro-text {
+    font-size: 15px;
+  }
+
+  .mm-intro-features {
+    gap: 6px 14px;
+    font-size: 11px;
+  }
+
+  .mm-intro-footer {
+    padding: 0 20px 14px;
+    font-size: 11px;
+  }
 }
 
 @keyframes mm-lamps-move {
